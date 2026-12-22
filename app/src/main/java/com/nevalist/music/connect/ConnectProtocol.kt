@@ -28,7 +28,14 @@ import kotlinx.serialization.json.Json
 object ConnectProtocol {
     const val VERSION = 1
     const val SERVICE_TYPE = "_nevalist._tcp"
-    const val DEFAULT_PORT = 47231
+    /**
+     * Deliberately not BitChord's 47231: this app is a separate install with its
+     * own [SERVICE_TYPE], and both can be running on the same phone. Sharing the
+     * port made the bind fail inside the server's accept loop, which is
+     * asynchronous and therefore not caught by the bind attempt itself — the app
+     * died on startup instead of falling back to another port.
+     */
+    const val DEFAULT_PORT = 47232
     const val PATH = "/connect"
 
     /** Tracks either side sends ahead of the playing one; a queue past it is cut. */

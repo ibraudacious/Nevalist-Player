@@ -53,6 +53,7 @@ import java.security.interfaces.ECPublicKey
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -142,7 +143,15 @@ object LanConnect {
 
     private lateinit var app: Context
     private var store: ConnectStore? = null
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e ->
+            // The server's accept loop runs inside the engine, out of reach of the
+            // bind attempt's runCatching. Anything it throws (a port taken after
+            // start, a socket error) must not take the app down with it: Connect
+            // is an add-on, the player is not.
+            Log.w(TAG, "connect coroutine failed: ${e.message}")
+        }
+    )
     private val main = Handler(Looper.getMainLooper())
 
     private var server: EmbeddedServer<*, *>? = null
