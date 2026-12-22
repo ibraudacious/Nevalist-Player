@@ -115,5 +115,5 @@ fun AmbientPlayer(np: NowPlaying, ambient: Ambient) {
     }
 }
 
-/** ic_logo's viewport, 730 x 484 — as the phone's Home draws it. */
-private const val LOGO_ASPECT = 730f / 484f
+/** ic_logo's viewport, 2861 x 598 — the N mark with the Nevalist wordmark. */
+private const val LOGO_ASPECT = 2861f / 598f

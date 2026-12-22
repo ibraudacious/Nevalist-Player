@@ -79,13 +79,12 @@ object AppUpdateChecker {
     private var activeCall: Call? = null
 
     /**
-     * Where releases are published. The repo is moving to the TeamBitChord
-     * organization, from v1.12 on; until the move, the new repo doesn't exist
-     * and answers 404, and the old one still has the releases. GitHub sends a
-     * transferred repo's old address on to its new one, so after the move both
-     * may answer with the same releases. Either way the newest version wins.
+     * Where releases are published. This fork publishes its own builds; the
+     * upstream repos are left out on purpose, because their releases carry the
+     * upstream version numbers (1.11.x) and would otherwise show up as a
+     * permanent "update available" over this app's own 0.1.x line.
      */
-    private val RELEASE_REPOS = listOf("TeamBitChord/Nevalist", "kushagrasinghx/Nevalist")
+    private val RELEASE_REPOS = listOf("ibraudacious/Nevalist-Player")
 
     private fun releasesUrl(repo: String) = "https://api.github.com/repos/$repo/releases"
     private fun latestReleaseUrl(repo: String) = "${releasesUrl(repo)}/latest"
