@@ -3,7 +3,7 @@ name: Nevalist APK (arm64-v8a)
 on:
   workflow_dispatch:
   push:
-    branches: [rebrand/nevalist-display]
+    branches: [main]
 
 jobs:
   build:
