@@ -29,12 +29,12 @@ jobs:
 
     # No keystore on this fork: the phone APK is signed with the debug key so it
     # installs next to the original BitChord (different applicationId, so both
-    # can live on the same phone). The Wear OS module is skipped on purpose -
-    # :wearos:packageProdRelease fails on a missing release keystore, and
-    # :app:bundleWearApkProdRelease then fails because it expects exactly one
-    # watch APK, so both have to be left out for the phone build to finish.
+    # can live on the same phone). Wear is left out with the switch the build
+    # script provides: packaging a watch APK needs the release keystore this fork
+    # does not have, and the phone's assets depend on that task, so it has to be
+    # turned off rather than excluded.
     - name: Build phone APK (arm64-v8a)
-      run: ./gradlew :app:assembleProdRelease -x :wearos:packageProdRelease -x :app:bundleWearApkProdRelease --stacktrace
+      run: ./gradlew :app:assembleProdRelease -Pnevalist.bundleWear=false --stacktrace
 
     - name: Upload arm64-v8a APK
       uses: actions/upload-artifact@v4
